@@ -15,12 +15,12 @@ from flask import Flask
 # ============================================================
 # 설정
 # ============================================================
-TOKEN = os.getenv("DISCORD_TOKEN")                       # 토큰은 환경변수로만 받음 (코드에 직접 쓰지 말 것)
+TOKEN = os.getenv("DISCORD_TOKEN")   # Render 환경변수(DISCORD_TOKEN)에서 읽어옴
 LOG_CHANNEL_ID = 1583675094939471893                      # 진급 공지 채널
 LEADER_ID = 1455819736079405068                           # 공지 맨 아래에 멘션할 최고 지도자
-VERIFY_ROBLOX = os.getenv("VERIFY_ROBLOX", "true").lower() != "false"
-SYNC_GROUP_ROLES = os.getenv("SYNC_GROUP_ROLES", "true").lower() != "false"
-WEB_PORT = int(os.getenv("PORT", "5000"))
+VERIFY_ROBLOX = True             # 로블록스 닉 실존 여부 확인할지
+SYNC_GROUP_ROLES = False          # 6~9급/3~5급 묶음 역할도 같이 바꿀지
+WEB_PORT = 5000                  # Render 서비스 설정의 포트와 반드시 맞출 것
 
 # 6~9급 / 3~5급 묶음 역할 (서버에 없으면 자동으로 건너뜀)
 GROUP_ROLES = {**{n: "[6 ~ 9급] 하급병사" for n in range(6, 10)},
@@ -102,8 +102,7 @@ footer{border-top:2px solid var(--ink);padding:24px 0;color:var(--olive);font-si
 <h1>논산부대<br>레이더섭</h1>
 <p>로블록스 논산부대의 레이더 서버 공식 홈페이지입니다. 소개와 계급 체계를 확인하고 함께하세요.</p>
 <div class="btns">
-<a class="btn main" href="https://discord.gg/">디스코드 참여</a>
-<a class="btn" href="https://www.roblox.com/groups/">로블록스 그룹</a>
+<a class="btn main" href="https://discord.gg/HaeVVFNx8J">디스코드 참여</a>
 </div>
 </div>
 <div class="scope" role="img" aria-label="레이더 화면"></div>
@@ -426,7 +425,7 @@ async def on_command_error(ctx, error):
 # ============================================================
 if __name__ == "__main__":
     if not TOKEN:
-        print("❌ DISCORD_TOKEN 환경변수가 없습니다!")
+        print("❌ DISCORD_TOKEN 환경변수가 설정되지 않았습니다!")
     else:
         threading.Thread(target=run_flask, daemon=True).start()
         print(f"🌐 웹 서버 포트: {WEB_PORT}")
